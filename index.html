@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RICEPURCHASE — UP Dhan Kharid Portal</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #081221 0%, #0b192c 50%, #0f2544 100%);
+      color: #f8fafc;
+      padding: 24px 16px 40px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #38bdf8;
+      text-shadow: 0 2px 12px rgba(56, 189, 248, 0.3);
+    }
+
+    header p {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      margin-top: 6px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 20px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .banner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      border-left: 5px solid #a78bfa;
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.14), rgba(15, 37, 68, 0.6));
+      flex-wrap: wrap;
+    }
+
+    .banner-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .svg-box {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .card .en-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #93c5fd;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    .grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .card-pink {
+      border-top: 4px solid #f472b6;
+      background: linear-gradient(145deg, rgba(244, 114, 182, 0.12), rgba(15, 37, 68, 0.55));
+    }
+
+    .card-blue {
+      border-top: 4px solid #38bdf8;
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.12), rgba(15, 37, 68, 0.55));
+    }
+
+    .card-orange {
+      border-top: 4px solid #fb923c;
+      background: linear-gradient(145deg, rgba(251, 146, 60, 0.12), rgba(15, 37, 68, 0.55));
+    }
+
+    .card-green {
+      border-top: 4px solid #4ade80;
+      background: linear-gradient(145deg, rgba(74, 222, 128, 0.12), rgba(15, 37, 68, 0.55));
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #0b192c;
+      text-align: center;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+      transform: scale(1.03);
+    }
+
+    .btn-purple { background: #c4b5fd; }
+    .btn-pink { background: #f9a8d4; }
+    .btn-blue { background: #7dd3fc; }
+    .btn-orange { background: #fdba74; }
+    .btn-green { background: #86efac; }
+
+    .banner-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-left: 5px solid #facc15;
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.14), rgba(15, 37, 68, 0.65));
+      flex-wrap: wrap;
+    }
+
+    .helpline-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: #facc15;
+      color: #081221;
+      font-weight: 800;
+      font-size: 1.05rem;
+      text-decoration: none;
+      transition: transform 0.15s ease;
+    }
+
+    .helpline-btn:hover {
+      transform: scale(1.04);
+    }
+
+    .note {
+      font-size: 0.82rem;
+      color: #fde047;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 680px) {
+      .grid-2x2 {
+        grid-template-columns: 1fr;
+      }
+      header h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>RICEPURCHASE</h1>
+      <p>UP Dhan Kharid (FCS / e-Kharid) — Direct Official Portal Links</p>
+    </header>
+
+    <!-- 1. Top Full-Width Banner -->
+    <div class="card banner-top">
+      <div class="banner-left">
+        <div class="svg-box">
+          <svg viewBox="0 0 64 64" width="52" height="52" fill="none">
+            <path d="M8 24L32 10L56 24H8Z" fill="#c4b5fd"/>
+            <rect x="14" y="26" width="6" height="22" rx="2" fill="#e2e8f0"/>
+            <rect x="29" y="26" width="6" height="22" rx="2" fill="#e2e8f0"/>
+            <rect x="44" y="26" width="6" height="22" rx="2" fill="#e2e8f0"/>
+            <rect x="8" y="48" width="48" height="6" rx="2" fill="#a78bfa"/>
+          </svg>
+        </div>
+        <div>
+          <h2>1. मुख्य वेबसाइट (FCS UP)</h2>
+          <span class="en-title">Main Official Portal — fcs.up.gov.in</span>
+          <p>खाद्य तथा रसद विभाग, उत्तर प्रदेश की आधिकारिक मुख्य वेबसाइट।</p>
+        </div>
+      </div>
+      <a class="btn btn-purple" href="https://fcs.up.gov.in/" target="_blank" rel="noopener noreferrer">
+        Portal Kholein ↗
+      </a>
+    </div>
+
+    <!-- 2x2 Grid -->
+    <div class="grid-2x2">
+      <!-- 2. Kisan Registration -->
+      <div class="card card-pink">
+        <div class="card-header">
+          <div class="svg-box">
+            <svg viewBox="0 0 64 64" width="54" height="54" fill="none">
+              <!-- Farmer Pagri -->
+              <path d="M18 18C18 11 26 9 30 14C34 10 42 12 40 19H18Z" fill="#facc15"/>
+              <!-- Face -->
+              <circle cx="29" cy="24" r="7" fill="#fdba74"/>
+              <!-- Kurta/Body -->
+              <path d="M18 48C18 36 22 33 29 33C36 33 40 36 40 48H18Z" fill="#f472b6"/>
+              <!-- Paddy Sack -->
+              <rect x="42" y="30" width="16" height="20" rx="5" fill="#d97706"/>
+              <path d="M44 30L50 24L56 30" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Golden Paddy Sheaf -->
+              <path d="M12 42C10 34 12 26 16 20" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="14" cy="23" rx="3" ry="5" fill="#fde047"/>
+            </svg>
+          </div>
+          <div>
+            <h2>2. खरीद हेतु किसान पंजीकरण</h2>
+            <span class="en-title">Kisan Registration</span>
+          </div>
+        </div>
+        <p>नया पंजीकरण करने, वर्ष (2026-27) और फसल (धान / खरीफ) चुनने के लिए।</p>
+        <a class="btn btn-pink" href="https://eproc.up.gov.in/" target="_blank" rel="noopener noreferrer">
+          Registration Kholein ↗
+        </a>
+      </div>
+
+      <!-- 3. Land Verification -->
+      <div class="card card-blue">
+        <div class="card-header">
+          <div class="svg-box">
+            <svg viewBox="0 0 64 64" width="54" height="54" fill="none">
+              <rect x="12" y="10" width="32" height="42" rx="4" fill="#e0f2fe"/>
+              <path d="M18 22H38M18 30H34M18 38H30" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="44" cy="40" r="10" fill="#38bdf8" stroke="#0b192c" stroke-width="2"/>
+              <path d="M51 47L57 53" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"/>
+              <path d="M40 40L43 43L48 37" stroke="#0b192c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <h2>3. पंजीकरण की स्थिति / भूमि सत्यापन</h2>
+            <span class="en-title">Registration & Land Verification</span>
+          </div>
+        </div>
+        <p>आधार नंबर या पंजीकरण संख्या से देखें कि ज़मीन सत्यापित (verify) हुई है या नहीं और फॉर्म लॉक है या नहीं।</p>
+        <a class="btn btn-blue" href="https://eproc.up.gov.in/" target="_blank" rel="noopener noreferrer">
+          Status Check Karein ↗
+        </a>
+      </div>
+
+      <!-- 4. Kray Kendra List -->
+      <div class="card card-orange">
+        <div class="card-header">
+          <div class="svg-box">
+            <svg viewBox="0 0 64 64" width="54" height="54" fill="none">
+              <path d="M10 30L32 16L54 30V52H10V30Z" fill="#fdba74"/>
+              <rect x="24" y="36" width="16" height="16" rx="2" fill="#7c2d12"/>
+              <path d="M48 12C44 12 41 15 41 19C41 24 48 30 48 30C48 30 55 24 55 19C55 15 52 12 48 12Z" fill="#ef4444"/>
+              <circle cx="48" cy="19" r="3" fill="#ffffff"/>
+            </svg>
+          </div>
+          <div>
+            <h2>4. क्रय केन्द्रों की सूची (बस्ती)</h2>
+            <span class="en-title">Kray Kendra List — Basti</span>
+          </div>
+        </div>
+        <p>अपने ज़िला (बस्ती) के नज़दीकी सरकारी धान खरीद केंद्र की सूची देखने के लिए।</p>
+        <a class="btn btn-orange" href="https://fcs.up.gov.in/" target="_blank" rel="noopener noreferrer">
+          List Dekhein ↗
+        </a>
+      </div>
+
+      <!-- 5. Payment Status -->
+      <div class="card card-green">
+        <div class="card-header">
+          <div class="svg-box">
+            <svg viewBox="0 0 64 64" width="54" height="54" fill="none">
+              <rect x="10" y="16" width="38" height="30" rx="4" fill="#bbf7d0"/>
+              <rect x="10" y="24" width="38" height="6" fill="#16a34a"/>
+              <circle cx="44" cy="40" r="12" fill="#facc15" stroke="#0b192c" stroke-width="2"/>
+              <text x="44" y="45" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b192c">₹</text>
+              <path d="M16 38H26" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h2>5. भुगतान की स्थिति</h2>
+            <span class="en-title">Payment Status (DBT / PFMS)</span>
+          </div>
+        </div>
+        <p>धान बिकने के बाद बैंक खाते में पैसा कब और कितना आया, यह चेक करने के लिए।</p>
+        <a class="btn btn-green" href="https://eproc.up.gov.in/" target="_blank" rel="noopener noreferrer">
+          Payment Dekhein ↗
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom Full-Width Helpline Banner -->
+    <div class="card banner-bottom">
+      <div>
+        <h2>📞 टोल-फ्री हेल्पलाइन (Toll-Free Helpline)</h2>
+        <p>धान खरीद, पंजीकरण या भुगतान में किसी भी समस्या के लिए सीधे कॉल करें।</p>
+        <div class="note">⚠️ ध्यान दें: रात 9 बजे से 10 बजे तक पोर्टल रखरखाव (maintenance) के लिए बंद रहता है।</div>
+      </div>
+      <a class="helpline-btn" href="tel:18001800150">
+        Call: 1800-1800-150
+      </a>
+    </div>
+  </div>
+</body>
+</html>
